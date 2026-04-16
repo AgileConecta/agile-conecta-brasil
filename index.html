@@ -1,0 +1,2164 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Agile Conecta Brasil · Brand System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700;0,800;1,300;1,400&family=Cormorant:ital,wght@1,400;1,600&display=swap" rel="stylesheet">
+<style>
+/* ══════════════════════════════════════════
+   TOKENS
+══════════════════════════════════════════ */
+:root {
+  --copper:        #B87333;
+  --copper-hi:     #D4894A;
+  --copper-glow:   #E8A060;
+  --copper-deep:   #7A4A1E;
+  --copper-pale:   #F2E4D0;
+
+  --teal:          #1B5C52;
+  --teal-mid:      #267568;
+  --teal-bright:   #3A9E8C;
+  --teal-pale:     #D1EAE6;
+  --teal-deep:     #0C2E2A;
+
+  --ivory:         #FAF7F2;
+  --warm:          #F4EEE4;
+  --sand:          #E8DCCB;
+  --muted:         #8A7260;
+  --ink:           #1A0E08;
+
+  --dark:          #07090A;
+  --dark2:         #0D1214;
+  --dark3:         #141A1C;
+
+  --line-warm:     rgba(184,115,51,0.14);
+  --line-dark:     rgba(184,115,51,0.18);
+
+  --r-sm: 6px;
+  --r-md: 10px;
+  --r-lg: 16px;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Jost', sans-serif;
+  font-weight: 300;
+  color: var(--ink);
+  background: var(--dark);
+  overflow-x: hidden;
+}
+
+/* ══════════════════════════════════════════
+   UNIVERSE HERO
+══════════════════════════════════════════ */
+#universe {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  min-height: 640px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+#starCanvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+}
+
+.nebula {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    radial-gradient(ellipse 65% 55% at 28% 38%, rgba(27,92,82,0.38) 0%, transparent 68%),
+    radial-gradient(ellipse 45% 35% at 72% 68%, rgba(184,115,51,0.16) 0%, transparent 55%),
+    radial-gradient(ellipse 35% 45% at 82% 18%, rgba(58,158,140,0.13) 0%, transparent 52%),
+    radial-gradient(ellipse 50% 30% at 50% 80%, rgba(122,74,30,0.1) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  padding: 0 40px;
+}
+
+.hero-pre {
+  font-family: 'Jost', sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.42em;
+  text-transform: uppercase;
+  color: rgba(58,158,140,0.8);
+  margin-bottom: 28px;
+  animation: fadeUp 1.2s 0.2s ease both;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+}
+
+.hero-pre::before,
+.hero-pre::after {
+  content: '';
+  display: inline-block;
+  width: 40px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(58,158,140,0.6));
+}
+.hero-pre::after { background: linear-gradient(90deg, rgba(58,158,140,0.6), transparent); }
+
+.hero-wordmark {
+  font-family: 'Jost', sans-serif;
+  font-weight: 800;
+  font-size: clamp(52px, 9vw, 130px);
+  line-height: 0.88;
+  letter-spacing: -0.02em;
+  color: var(--ivory);
+  animation: fadeUp 1.2s 0.4s ease both;
+}
+
+.hero-wordmark .line-teal   { color: var(--teal-bright); display: block; }
+.hero-wordmark .line-copper { 
+  color: var(--copper-glow);
+  display: block;
+  font-style: italic;
+  font-weight: 300;
+  font-family: 'Cormorant', serif;
+  font-size: 0.68em;
+  letter-spacing: 0.06em;
+  margin-top: 8px;
+}
+
+.hero-sub {
+  font-size: 15px;
+  font-weight: 300;
+  letter-spacing: 0.04em;
+  color: rgba(250,247,242,0.45);
+  margin-top: 36px;
+  animation: fadeUp 1.2s 0.6s ease both;
+  max-width: 480px;
+  margin-left: auto;
+  margin-right: auto;
+  line-height: 1.75;
+}
+
+.hero-scroll {
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  animation: fadeUp 1.2s 1.2s ease both;
+  cursor: pointer;
+}
+
+.scroll-line {
+  width: 1px;
+  height: 48px;
+  background: linear-gradient(to bottom, rgba(184,115,51,0.8), transparent);
+  animation: scrollPulse 2s ease-in-out infinite;
+}
+
+.scroll-label {
+  font-size: 9px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: rgba(184,115,51,0.5);
+  font-weight: 500;
+}
+
+/* Fade transition from dark to ivory */
+.universe-fade {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 200px;
+  background: linear-gradient(to bottom, transparent, var(--ivory));
+  z-index: 3;
+  pointer-events: none;
+}
+
+/* ══════════════════════════════════════════
+   NAV TABS (sticky)
+══════════════════════════════════════════ */
+#main-nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(250,247,242,0.95);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--line-warm);
+}
+
+.nav-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 48px;
+  display: flex;
+  align-items: center;
+  gap: 0;
+}
+
+.nav-mark {
+  padding: 18px 0;
+  margin-right: 56px;
+  font-family: 'Jost', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--ink);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.nav-mark span { color: var(--copper); }
+
+.nav-tabs { display: flex; }
+
+.ntab {
+  padding: 18px 24px;
+  font-family: 'Jost', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+  cursor: pointer;
+  border: none;
+  background: transparent;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.ntab:hover { color: var(--copper); }
+.ntab.active { color: var(--copper-deep); border-bottom-color: var(--copper); }
+
+/* ══════════════════════════════════════════
+   PANELS
+══════════════════════════════════════════ */
+.panel { display: none; background: var(--ivory); position: relative; }
+.panel.active { display: block; }
+
+/* Shared copper web canvas — sits inside each panel */
+.web-canvas-wrap {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.web-canvas-wrap canvas { width: 100%; height: 100%; }
+
+.panel-inner { position: relative; z-index: 1; }
+
+/* CONTAINER */
+.C { max-width: 1200px; margin: 0 auto; padding: 0 48px; }
+
+/* ══════════════════════════════════════════
+   SHARED COMPONENTS
+══════════════════════════════════════════ */
+
+/* ── Buttons ── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: 'Jost', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  cursor: pointer;
+  border: none;
+  transition: all 0.22s ease;
+  border-radius: var(--r-sm);
+  white-space: nowrap;
+}
+
+.btn-lg { padding: 16px 36px; font-size: 11px; }
+.btn-md { padding: 12px 28px; }
+.btn-sm { padding: 9px 20px; font-size: 10px; }
+
+.btn-copper {
+  background: var(--copper);
+  color: #fff;
+}
+.btn-copper:hover { background: var(--copper-deep); transform: translateY(-1px); }
+
+.btn-teal {
+  background: var(--teal);
+  color: #fff;
+}
+.btn-teal:hover { background: var(--teal-deep); transform: translateY(-1px); }
+
+.btn-outline-copper {
+  background: transparent;
+  color: var(--copper-deep);
+  border: 1.5px solid var(--copper);
+}
+.btn-outline-copper:hover { background: var(--copper-pale); }
+
+.btn-outline-teal {
+  background: transparent;
+  color: var(--teal);
+  border: 1.5px solid var(--teal);
+}
+.btn-outline-teal:hover { background: var(--teal-pale); }
+
+/* ── Labels ── */
+.eyebrow {
+  font-family: 'Jost', sans-serif;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  display: block;
+}
+
+.eyebrow-copper { color: var(--copper); }
+.eyebrow-teal   { color: var(--teal-mid); }
+.eyebrow-muted  { color: var(--muted); }
+
+/* ── Section gap ── */
+.pt-xl { padding-top: 104px; }
+.pb-xl { padding-bottom: 104px; }
+.pt-lg { padding-top: 72px; }
+.pb-lg { padding-bottom: 72px; }
+
+/* ── Divider ── */
+.divider { border: none; border-top: 1px solid var(--line-warm); }
+
+/* ══════════════════════════════════════════
+   SVG ICON SYSTEM
+══════════════════════════════════════════ */
+.icon {
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+/* ══════════════════════════════════════════
+   CONCEPT 1 · TEIAS DE COBRE
+══════════════════════════════════════════ */
+
+/* Hero C1 */
+.c1-hero {
+  min-height: 86vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  align-items: center;
+  padding: 80px 48px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.c1-title {
+  font-family: 'Jost', sans-serif;
+  font-weight: 800;
+  font-size: clamp(48px, 6vw, 86px);
+  line-height: 0.9;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+  margin: 20px 0 28px;
+}
+
+.c1-title em {
+  font-family: 'Cormorant', serif;
+  font-style: italic;
+  font-weight: 400;
+  color: var(--copper);
+  letter-spacing: 0;
+}
+
+.c1-body {
+  font-size: 16px;
+  font-weight: 300;
+  line-height: 1.8;
+  color: var(--muted);
+  margin-bottom: 44px;
+  max-width: 460px;
+}
+
+/* C1 Right canvas wrap */
+.c1-canvas-side {
+  position: relative;
+  height: 480px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.c1-canvas-side canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* C1 Feature list — editorial rows, NOT grid cards */
+.c1-features {
+  padding: 80px 48px 104px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.c1-feat-header {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: end;
+  margin-bottom: 64px;
+  gap: 40px;
+}
+
+.c1-feat-title {
+  font-family: 'Jost', sans-serif;
+  font-weight: 800;
+  font-size: 52px;
+  line-height: 0.9;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+}
+
+.c1-feat-title em {
+  font-family: 'Cormorant', serif;
+  font-style: italic;
+  font-weight: 400;
+  color: var(--teal);
+}
+
+.c1-feat-desc {
+  font-size: 15px;
+  font-weight: 300;
+  line-height: 1.75;
+  color: var(--muted);
+}
+
+/* Editorial feature rows */
+.feat-rows { display: flex; flex-direction: column; }
+
+.feat-row {
+  display: grid;
+  grid-template-columns: 56px 1fr auto;
+  gap: 28px;
+  align-items: center;
+  padding: 32px 0;
+  border-bottom: 1px solid var(--line-warm);
+  cursor: pointer;
+  transition: padding-left 0.25s ease;
+  position: relative;
+}
+
+.feat-row:first-child { border-top: 1px solid var(--line-warm); }
+
+.feat-row:hover { padding-left: 12px; }
+.feat-row:hover .feat-num { color: var(--copper); }
+
+.feat-num {
+  font-family: 'Jost', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  color: var(--sand);
+  transition: color 0.25s;
+  text-align: right;
+}
+
+.feat-body { flex: 1; }
+
+.feat-name {
+  font-family: 'Jost', sans-serif;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  margin-bottom: 6px;
+}
+
+.feat-desc {
+  font-size: 13px;
+  font-weight: 300;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.feat-tag {
+  padding: 5px 14px;
+  border-radius: 100px;
+  font-family: 'Jost', sans-serif;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.feat-tag-copper { background: var(--copper-pale); color: var(--copper-deep); }
+.feat-tag-teal   { background: var(--teal-pale); color: var(--teal); }
+
+/* Connector lines between rows */
+.feat-row::before {
+  content: '';
+  position: absolute;
+  left: 56px;
+  top: -1px;
+  width: 1px;
+  height: 1px;
+  background: var(--copper);
+  transition: height 0.3s;
+}
+
+/* ── Palette C1 ── */
+.pal-section { padding: 0 48px 100px; max-width: 1200px; margin: 0 auto; }
+
+.pal-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+}
+
+.pal-col h3 {
+  font-family: 'Jost', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 20px;
+}
+
+.pal-swatches {
+  display: flex;
+  gap: 2px;
+  border-radius: var(--r-md);
+  overflow: hidden;
+  height: 64px;
+  margin-bottom: 20px;
+}
+
+.pal-swatch { flex: 1; transition: flex 0.3s ease; cursor: pointer; }
+.pal-swatch:hover { flex: 2; }
+
+.pal-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.pchip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 12px;
+  background: white;
+  border: 1px solid var(--line-warm);
+  border-radius: var(--r-sm);
+}
+
+.pchip-dot { width: 16px; height: 16px; border-radius: 3px; flex-shrink: 0; }
+.pchip-name { font-family: 'Jost', sans-serif; font-size: 12px; font-weight: 500; color: var(--ink); }
+.pchip-hex  { font-size: 11px; color: var(--muted); letter-spacing: 0.04em; }
+
+/* ══════════════════════════════════════════
+   CONCEPT 2 · ANCESTRALIDADE DIGITAL
+══════════════════════════════════════════ */
+#p2 { background: #F7F3EC; }
+
+/* Geometric ancestral watermark */
+.c2-watermark {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  opacity: 0.04;
+  pointer-events: none;
+}
+
+.c2-hero {
+  display: grid;
+  grid-template-columns: 5fr 4fr;
+  gap: 80px;
+  align-items: center;
+  padding: 96px 48px;
+  max-width: 1200px;
+  margin: 0 auto;
+  min-height: 86vh;
+}
+
+.c2-title {
+  font-family: 'Jost', sans-serif;
+  font-weight: 800;
+  font-size: clamp(52px, 6.5vw, 88px);
+  line-height: 0.88;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+  margin: 24px 0 32px;
+}
+
+.c2-title em {
+  font-family: 'Cormorant', serif;
+  font-style: italic;
+  font-weight: 400;
+  color: var(--teal);
+  display: block;
+  letter-spacing: 0.01em;
+}
+
+/* ANCESTRAL CARD — geometric clipped border */
+.anc-card {
+  background: white;
+  padding: 28px 28px 24px;
+  border-left: 2px solid var(--copper);
+  box-shadow: 0 2px 24px rgba(184,115,51,0.06), 0 1px 4px rgba(0,0,0,0.04);
+  position: relative;
+  margin-bottom: 16px;
+  transition: box-shadow 0.3s, transform 0.3s;
+  cursor: default;
+}
+
+/* Geometric corner marks */
+.anc-card::before, .anc-card::after {
+  content: '';
+  position: absolute;
+  width: 14px;
+  height: 14px;
+}
+
+.anc-card::before {
+  top: -1px; right: -1px;
+  border-top: 2px solid var(--teal);
+  border-right: 2px solid var(--teal);
+}
+
+.anc-card::after {
+  bottom: -1px; right: -1px;
+  border-bottom: 2px solid var(--copper);
+  border-right: 2px solid var(--copper);
+}
+
+.anc-card:hover {
+  transform: translateX(6px);
+  box-shadow: 0 8px 36px rgba(184,115,51,0.12), 0 2px 8px rgba(0,0,0,0.06);
+}
+
+.anc-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.anc-card-label {
+  font-family: 'Jost', sans-serif;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.anc-card-delta {
+  font-family: 'Jost', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--teal-mid);
+}
+
+.anc-val {
+  font-family: 'Jost', sans-serif;
+  font-weight: 700;
+  font-size: 36px;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+  margin-bottom: 10px;
+}
+
+.anc-progress {
+  height: 3px;
+  background: var(--sand);
+  border-radius: 100px;
+  overflow: hidden;
+}
+
+.anc-prog-fill {
+  height: 100%;
+  border-radius: 100px;
+  transition: width 1.4s cubic-bezier(.4,0,.2,1);
+}
+
+.prog-copper { background: linear-gradient(90deg, var(--copper), var(--copper-glow)); }
+.prog-teal   { background: linear-gradient(90deg, var(--teal), var(--teal-bright)); }
+
+/* C2 Culture section */
+.c2-culture {
+  padding: 0 48px 100px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.c2-cult-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  align-items: start;
+}
+
+/* Ancestral quote block — teal with geometric border */
+.c2-quote-block {
+  background: var(--teal);
+  padding: 52px 48px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Geometric corner ornaments on quote block */
+.c2-quote-block::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Cpolygon points='30,2 58,30 30,58 2,30' fill='none' stroke='rgba(255,255,255,0.05)' stroke-width='1'/%3E%3Cline x1='30' y1='2' x2='30' y2='58' stroke='rgba(255,255,255,0.04)' stroke-width='0.5'/%3E%3Cline x1='2' y1='30' x2='58' y2='30' stroke='rgba(255,255,255,0.04)' stroke-width='0.5'/%3E%3C/svg%3E") repeat;
+  pointer-events: none;
+}
+
+.c2-quote-mark {
+  font-family: 'Cormorant', serif;
+  font-size: 120px;
+  line-height: 0.7;
+  color: rgba(255,255,255,0.08);
+  position: absolute;
+  top: 16px; left: 24px;
+  pointer-events: none;
+}
+
+.c2-quote-text {
+  font-family: 'Cormorant', serif;
+  font-style: italic;
+  font-size: 28px;
+  line-height: 1.5;
+  color: white;
+  position: relative;
+  z-index: 1;
+  margin-bottom: 32px;
+}
+
+.c2-quote-attr {
+  font-family: 'Jost', sans-serif;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.42);
+  position: relative;
+  z-index: 1;
+}
+
+/* Ancestral pillars */
+.c2-pillars { display: flex; flex-direction: column; gap: 0; }
+
+.c2-pillar {
+  display: flex;
+  gap: 22px;
+  align-items: flex-start;
+  padding: 28px 0;
+  border-bottom: 1px solid var(--line-warm);
+  position: relative;
+}
+
+.c2-pillar:first-child { border-top: 1px solid var(--line-warm); }
+
+/* Geometric diamond icon wrapper */
+.pillar-diamond {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pillar-diamond svg.diamond-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.pillar-diamond .pillar-icon-inner {
+  position: relative;
+  z-index: 1;
+}
+
+.pillar-name {
+  font-family: 'Jost', sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  margin-bottom: 5px;
+}
+
+.pillar-desc {
+  font-size: 13px;
+  font-weight: 300;
+  line-height: 1.65;
+  color: var(--muted);
+}
+
+/* ══════════════════════════════════════════
+   CONCEPT 3 · VIBECODING HUB
+══════════════════════════════════════════ */
+#p3 { background: #08090B; }
+
+.c3-wrap {
+  display: grid;
+  grid-template-columns: 248px 1fr;
+  min-height: calc(100vh - 57px);
+  position: relative;
+}
+
+/* Sidebar */
+.c3-aside {
+  background: #0D0F11;
+  border-right: 1px solid var(--line-dark);
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+/* Copper thread background on sidebar */
+.c3-aside::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 80% 40% at 50% 90%, rgba(184,115,51,0.06) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.c3-logo-wrap {
+  padding: 28px 24px 24px;
+  border-bottom: 1px solid var(--line-dark);
+  margin-bottom: 16px;
+}
+
+.c3-logo {
+  font-family: 'Jost', sans-serif;
+  font-weight: 800;
+  font-size: 16px;
+  letter-spacing: -0.01em;
+  color: var(--ivory);
+  line-height: 1.1;
+}
+
+.c3-logo span { color: var(--copper); }
+
+.c3-logo-sub {
+  font-family: 'Jost', sans-serif;
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: rgba(138,114,96,0.5);
+  margin-top: 5px;
+}
+
+.c3-nav-group { padding: 0 12px; margin-bottom: 6px; }
+
+.c3-nav-group-label {
+  font-family: 'Jost', sans-serif;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: rgba(138,114,96,0.4);
+  padding: 0 12px;
+  margin-bottom: 4px;
+  display: block;
+}
+
+.c3-nav-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: var(--r-sm);
+  cursor: pointer;
+  transition: all 0.2s;
+  color: rgba(240,220,200,0.42);
+  font-family: 'Jost', sans-serif;
+  font-size: 13px;
+  font-weight: 400;
+  margin-bottom: 2px;
+}
+
+.c3-nav-item:hover { background: rgba(184,115,51,0.07); color: rgba(240,220,200,0.7); }
+
+.c3-nav-item.active {
+  background: rgba(184,115,51,0.12);
+  color: var(--copper-glow);
+}
+
+.c3-nav-item.active svg { stroke: var(--copper-glow); }
+
+.c3-badge {
+  margin-left: auto;
+  padding: 2px 7px;
+  border-radius: 100px;
+  font-family: 'Jost', sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.c3-badge-copper { background: rgba(184,115,51,0.2); color: var(--copper-glow); }
+.c3-badge-teal   { background: rgba(27,92,82,0.3);   color: var(--teal-bright); }
+.c3-badge-warn   { background: rgba(212,137,74,0.15); color: var(--copper-hi); }
+
+.c3-aside-foot {
+  margin-top: auto;
+  padding: 16px 12px;
+  border-top: 1px solid var(--line-dark);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.c3-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--copper-deep), var(--teal-deep));
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Jost', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--copper-pale);
+}
+
+.c3-user-name {
+  font-family: 'Jost', sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--copper-pale);
+}
+
+.c3-user-role {
+  font-size: 10px;
+  color: var(--muted);
+}
+
+/* Main area */
+.c3-main {
+  padding: 36px 44px;
+  overflow-y: auto;
+  position: relative;
+}
+
+/* Copper web faint bg on main */
+.c3-main::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 60% 40% at 20% 10%, rgba(27,92,82,0.04) 0%, transparent 60%),
+    radial-gradient(ellipse 40% 30% at 80% 90%, rgba(184,115,51,0.04) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+.c3-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 36px;
+  position: relative;
+}
+
+.c3-greeting-pre {
+  font-family: 'Jost', sans-serif;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: rgba(138,114,96,0.6);
+  margin-bottom: 6px;
+}
+
+.c3-greeting {
+  font-family: 'Jost', sans-serif;
+  font-weight: 700;
+  font-size: 28px;
+  letter-spacing: -0.02em;
+  color: var(--ivory);
+}
+
+.c3-greeting em {
+  font-family: 'Cormorant', serif;
+  font-style: italic;
+  font-weight: 400;
+  color: var(--copper-glow);
+}
+
+.c3-topbar-right { display: flex; gap: 12px; align-items: center; }
+
+.c3-search-wrap { position: relative; }
+
+.c3-search {
+  width: 220px;
+  padding: 10px 14px 10px 38px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--line-dark);
+  border-radius: var(--r-sm);
+  color: var(--ivory);
+  font-family: 'Jost', sans-serif;
+  font-size: 13px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.c3-search::placeholder { color: rgba(138,114,96,0.4); }
+.c3-search:focus { border-color: rgba(184,115,51,0.5); }
+
+.c3-search-icon {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+/* KPIs */
+.c3-kpis {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.c3-kpi {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid var(--line-dark);
+  border-radius: var(--r-md);
+  padding: 22px 20px;
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  transition: border-color 0.25s, background 0.25s;
+}
+
+.c3-kpi:hover { border-color: rgba(184,115,51,0.35); background: rgba(184,115,51,0.03); }
+
+.c3-kpi-bar {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+}
+
+.c3-kpi:nth-child(1) .c3-kpi-bar { background: linear-gradient(90deg, var(--copper), var(--copper-glow)); }
+.c3-kpi:nth-child(2) .c3-kpi-bar { background: linear-gradient(90deg, var(--teal), var(--teal-bright)); }
+.c3-kpi:nth-child(3) .c3-kpi-bar { background: linear-gradient(90deg, var(--copper-deep), var(--teal-mid)); }
+.c3-kpi:nth-child(4) .c3-kpi-bar { background: var(--copper-hi); }
+
+.c3-kpi-label {
+  font-family: 'Jost', sans-serif;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(138,114,96,0.7);
+  margin-bottom: 10px;
+}
+
+.c3-kpi-val {
+  font-family: 'Jost', sans-serif;
+  font-weight: 700;
+  font-size: 32px;
+  letter-spacing: -0.03em;
+  color: var(--ivory);
+  display: block;
+  margin-bottom: 4px;
+}
+
+.c3-kpi-sub { font-size: 11px; color: rgba(138,114,96,0.55); }
+
+.c3-kpi-delta {
+  font-family: 'Jost', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  margin-top: 6px;
+}
+
+.delta-up { color: var(--teal-bright); }
+.delta-warn { color: var(--copper-hi); }
+
+/* Mid grid */
+.c3-mid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.c3-card {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid var(--line-dark);
+  border-radius: var(--r-md);
+  padding: 24px 22px;
+}
+
+.c3-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.c3-card-title {
+  font-family: 'Jost', sans-serif;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(138,114,96,0.7);
+}
+
+.c3-card-action {
+  font-family: 'Jost', sans-serif;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--copper-glow);
+  background: rgba(184,115,51,0.1);
+  border: none;
+  cursor: pointer;
+  padding: 5px 12px;
+  border-radius: var(--r-sm);
+  transition: background 0.2s;
+}
+
+.c3-card-action:hover { background: rgba(184,115,51,0.18); }
+
+/* Automation rows */
+.auto-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line-dark);
+}
+
+.auto-row:last-child { border-bottom: none; padding-bottom: 0; }
+
+.auto-icon {
+  width: 34px; height: 34px;
+  border-radius: var(--r-sm);
+  background: rgba(184,115,51,0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.auto-icon.teal { background: rgba(27,92,82,0.2); }
+
+.auto-info { flex: 1; }
+
+.auto-name {
+  font-family: 'Jost', sans-serif;
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--ivory);
+  margin-bottom: 2px;
+}
+
+.auto-meta { font-size: 11px; color: rgba(138,114,96,0.55); }
+
+.auto-prog-wrap { width: 72px; }
+
+.auto-prog-bar { height: 3px; background: rgba(255,255,255,0.06); border-radius: 100px; overflow: hidden; margin-bottom: 3px; }
+.auto-prog-fill { height: 100%; border-radius: 100px; }
+.auto-prog-copper { background: linear-gradient(90deg, var(--copper), var(--copper-glow)); }
+.auto-prog-teal   { background: linear-gradient(90deg, var(--teal), var(--teal-bright)); }
+
+.auto-prog-pct {
+  font-family: 'Jost', sans-serif;
+  font-size: 10px;
+  color: rgba(138,114,96,0.5);
+  text-align: right;
+  display: block;
+}
+
+/* Job rows */
+.job-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 13px 8px;
+  border-radius: var(--r-sm);
+  cursor: pointer;
+  transition: background 0.2s;
+  margin: 0 -8px;
+  border-bottom: 1px solid var(--line-dark);
+}
+
+.job-row:last-child { border-bottom: none; }
+.job-row:hover { background: rgba(184,115,51,0.04); }
+
+.job-co {
+  width: 34px; height: 34px;
+  border-radius: var(--r-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Jost', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  color: white;
+  flex-shrink: 0;
+}
+
+.job-info { flex: 1; }
+
+.job-title {
+  font-family: 'Jost', sans-serif;
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--ivory);
+  margin-bottom: 2px;
+}
+
+.job-meta { font-size: 11px; color: rgba(138,114,96,0.55); }
+
+.job-match {
+  font-family: 'Jost', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 100px;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.match-hi   { background: rgba(58,158,140,0.15); color: var(--teal-bright); }
+.match-mid  { background: rgba(184,115,51,0.12); color: var(--copper-glow); }
+
+/* ══════════════════════════════════════════
+   KEYFRAMES
+══════════════════════════════════════════ */
+@keyframes fadeUp {
+  from { opacity:0; transform:translateY(20px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+
+@keyframes scrollPulse {
+  0%,100% { transform: scaleY(1); opacity: 0.8; }
+  50%      { transform: scaleY(1.3); opacity: 0.4; }
+}
+
+@keyframes nodeGlow {
+  0%,100% { opacity: 0.6; transform: scale(1); }
+  50%      { opacity: 1;   transform: scale(1.3); }
+}
+
+.anim { opacity:0; transform:translateY(18px); transition: opacity 0.8s ease, transform 0.8s ease; }
+.anim.vis { opacity:1; transform:none; }
+.d1 { transition-delay: 0.05s; }
+.d2 { transition-delay: 0.12s; }
+.d3 { transition-delay: 0.20s; }
+.d4 { transition-delay: 0.28s; }
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════
+     UNIVERSE HERO
+══════════════════════════════════════ -->
+<section id="universe">
+  <canvas id="starCanvas"></canvas>
+  <div class="nebula"></div>
+  <div class="hero-content">
+    <p class="hero-pre">VibeCoding · Plataforma · Brasil</p>
+    <div class="hero-wordmark">
+      <span>AGILE</span>
+      <span class="line-teal">CONECTA</span>
+      <span class="line-copper">Brasil</span>
+    </div>
+    <p class="hero-sub">Automação financeira e hub de oportunidades — conectados pelas teias cósmicas do cobre.</p>
+  </div>
+  <div class="hero-scroll" onclick="document.getElementById('main-nav').scrollIntoView({behavior:'smooth'})">
+    <div class="scroll-line"></div>
+    <span class="scroll-label">Explorar</span>
+  </div>
+  <div class="universe-fade"></div>
+</section>
+
+<!-- ══════════════════════════════════════
+     NAV
+══════════════════════════════════════ -->
+<nav id="main-nav">
+  <div class="nav-inner">
+    <div class="nav-mark">ACB<span>.</span></div>
+    <div class="nav-tabs">
+      <button class="ntab active" onclick="showPanel('p1',this)">01 · Teias de Cobre</button>
+      <button class="ntab"        onclick="showPanel('p2',this)">02 · Ancestralidade Digital</button>
+      <button class="ntab"        onclick="showPanel('p3',this)">03 · VibeCoding Hub</button>
+    </div>
+  </div>
+</nav>
+
+<!-- ══════════════════════════════════════
+     PANEL 1 · TEIAS DE COBRE
+══════════════════════════════════════ -->
+<div id="p1" class="panel active">
+  <!-- Copper web background -->
+  <div class="web-canvas-wrap"><canvas id="webCanvas1"></canvas></div>
+
+  <div class="panel-inner">
+    <!-- HERO -->
+    <div class="c1-hero">
+      <div class="anim">
+        <span class="eyebrow eyebrow-copper">Conceito 01 · Teias de Cobre</span>
+        <h1 class="c1-title">Seus dados,<br>conectados<br>em <em>cobre.</em></h1>
+        <p class="c1-body">Automações inteligentes que formam teias de dados entre ERP, fundos e rotinas financeiras. Fundo off-white com conexões vivas em cobre e verde-petróleo como segunda voz.</p>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;">
+          <button class="btn btn-copper btn-lg">
+            <!-- icon: automation -->
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
+            Iniciar Automação
+          </button>
+          <button class="btn btn-outline-teal btn-lg">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+            Ver Vagas
+          </button>
+        </div>
+      </div>
+
+      <!-- Animated copper canvas side -->
+      <div class="c1-canvas-side anim d2">
+        <canvas id="copperCanvas1"></canvas>
+      </div>
+    </div>
+
+    <hr class="divider">
+
+    <!-- FEATURES — editorial rows -->
+    <div class="c1-features">
+      <div class="c1-feat-header anim">
+        <h2 class="c1-feat-title">Duas frentes,<br>um <em>ecossistema.</em></h2>
+        <p class="c1-feat-desc">Automação para o dia a dia pesado do analista financeiro — e um hub curado de oportunidades para quem está em movimento de carreira.</p>
+      </div>
+
+      <div class="feat-rows anim d1">
+        <div class="feat-row">
+          <span class="feat-num">01</span>
+          <div class="feat-body">
+            <div class="feat-name">
+              <svg style="vertical-align:-3px;margin-right:10px;" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--copper)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+              Conciliação Automática CNAB / CobranSaaS
+            </div>
+            <p class="feat-desc">CNAB 400, OFX e CobranSaaS processados em segundos. Aging de carteira, divergências e fechamento sem digitação manual.</p>
+          </div>
+          <span class="feat-tag feat-tag-copper">Automação</span>
+        </div>
+
+        <div class="feat-row">
+          <span class="feat-num">02</span>
+          <div class="feat-body">
+            <div class="feat-name">
+              <svg style="vertical-align:-3px;margin-right:10px;" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--copper)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+              Integração ERP · SAP B1 / Oracle / Totvs
+            </div>
+            <p class="feat-desc">Conectores nativos para os principais ERPs do mercado financeiro brasileiro. Fechamento mensal sem exportação manual de planilhas.</p>
+          </div>
+          <span class="feat-tag feat-tag-copper">Automação</span>
+        </div>
+
+        <div class="feat-row">
+          <span class="feat-num">03</span>
+          <div class="feat-body">
+            <div class="feat-name">
+              <svg style="vertical-align:-3px;margin-right:10px;" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+              Dashboard FIDC em Tempo Real
+            </div>
+            <p class="feat-desc">Aging de carteira, liquidez e PDD para fundos de recebíveis. Relatórios automáticos para Daycoval, Vórtx e demais custodiantes.</p>
+          </div>
+          <span class="feat-tag feat-tag-teal">Fundos</span>
+        </div>
+
+        <div class="feat-row">
+          <span class="feat-num">04</span>
+          <div class="feat-body">
+            <div class="feat-name">
+              <svg style="vertical-align:-3px;margin-right:10px;" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/></svg>
+              Hub de Vagas · Controller, FP&amp;A, Tesouraria
+            </div>
+            <p class="feat-desc">Oportunidades filtradas por especialidade financeira. Match score por competências e score de aderência gerado automaticamente.</p>
+          </div>
+          <span class="feat-tag feat-tag-teal">Carreira</span>
+        </div>
+
+        <div class="feat-row">
+          <span class="feat-num">05</span>
+          <div class="feat-body">
+            <div class="feat-name">
+              <svg style="vertical-align:-3px;margin-right:10px;" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--copper)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+              Reforma Tributária · CBS, IBS e IS
+            </div>
+            <p class="feat-desc">Impacto da EC 132/2023 e LC 214/2025 calculado automaticamente no modelo financeiro. Alíquotas e regras de transição sempre atualizadas.</p>
+          </div>
+          <span class="feat-tag feat-tag-copper">Fiscal</span>
+        </div>
+
+        <div class="feat-row">
+          <span class="feat-num">06</span>
+          <div class="feat-body">
+            <div class="feat-name">
+              <svg style="vertical-align:-3px;margin-right:10px;" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              CV Inteligente e Posicionamento
+            </div>
+            <p class="feat-desc">Geração de currículo adaptado por vaga, análise de gap de competências e preparação para entrevistas de Controller e Head Finance.</p>
+          </div>
+          <span class="feat-tag feat-tag-teal">Carreira</span>
+        </div>
+      </div>
+    </div>
+
+    <hr class="divider">
+
+    <!-- PALETTE -->
+    <div class="pal-section pt-lg pb-xl">
+      <span class="eyebrow eyebrow-muted anim" style="margin-bottom:32px;">Paleta · Conceito 01</span>
+      <div class="pal-row anim d1">
+        <div class="pal-col">
+          <h3>Família Cobre</h3>
+          <div class="pal-swatches">
+            <div class="pal-swatch" style="background:#7A4A1E;" title="Cobre Fundo"></div>
+            <div class="pal-swatch" style="background:#B87333;" title="Cobre"></div>
+            <div class="pal-swatch" style="background:#D4894A;" title="Cobre Brilhante"></div>
+            <div class="pal-swatch" style="background:#E8A060;" title="Cobre Glow"></div>
+            <div class="pal-swatch" style="background:#F2E4D0;border:1px solid #ddd;" title="Cobre Pálido"></div>
+          </div>
+          <div class="pal-chips">
+            <div class="pchip"><div class="pchip-dot" style="background:#B87333;"></div><span class="pchip-name">Cobre</span><span class="pchip-hex">#B87333</span></div>
+            <div class="pchip"><div class="pchip-dot" style="background:#D4894A;"></div><span class="pchip-name">Hi</span><span class="pchip-hex">#D4894A</span></div>
+            <div class="pchip"><div class="pchip-dot" style="background:#E8A060;"></div><span class="pchip-name">Glow</span><span class="pchip-hex">#E8A060</span></div>
+            <div class="pchip"><div class="pchip-dot" style="background:#7A4A1E;"></div><span class="pchip-name">Deep</span><span class="pchip-hex">#7A4A1E</span></div>
+          </div>
+        </div>
+        <div class="pal-col">
+          <h3>Verde-Petróleo · Segunda Voz</h3>
+          <div class="pal-swatches">
+            <div class="pal-swatch" style="background:#0C2E2A;" title="Petróleo Fundo"></div>
+            <div class="pal-swatch" style="background:#1B5C52;" title="Petróleo"></div>
+            <div class="pal-swatch" style="background:#267568;" title="Verde Médio"></div>
+            <div class="pal-swatch" style="background:#3A9E8C;" title="Verde Brilhante"></div>
+            <div class="pal-swatch" style="background:#D1EAE6;border:1px solid #ddd;" title="Verde Pálido"></div>
+          </div>
+          <div class="pal-chips">
+            <div class="pchip"><div class="pchip-dot" style="background:#1B5C52;"></div><span class="pchip-name">Petróleo</span><span class="pchip-hex">#1B5C52</span></div>
+            <div class="pchip"><div class="pchip-dot" style="background:#267568;"></div><span class="pchip-name">Médio</span><span class="pchip-hex">#267568</span></div>
+            <div class="pchip"><div class="pchip-dot" style="background:#3A9E8C;"></div><span class="pchip-name">Bright</span><span class="pchip-hex">#3A9E8C</span></div>
+            <div class="pchip"><div class="pchip-dot" style="background:#0C2E2A;"></div><span class="pchip-name">Deep</span><span class="pchip-hex">#0C2E2A</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     PANEL 2 · ANCESTRALIDADE DIGITAL
+══════════════════════════════════════ -->
+<div id="p2" class="panel">
+  <div class="web-canvas-wrap"><canvas id="webCanvas2"></canvas></div>
+
+  <!-- Ancestral watermark pattern -->
+  <svg class="c2-watermark" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <pattern id="anc-pat" x="0" y="0" width="100" height="100" patternUnits="userSpaceOnUse">
+        <polygon points="50,4 96,50 50,96 4,50" fill="none" stroke="#B87333" stroke-width="1.5"/>
+        <line x1="50" y1="4"  x2="50" y2="96" stroke="#1B5C52" stroke-width="0.7"/>
+        <line x1="4"  y1="50" x2="96" y2="50" stroke="#1B5C52" stroke-width="0.7"/>
+        <circle cx="50" cy="50" r="3" fill="#B87333"/>
+        <circle cx="50" cy="4"  r="1.5" fill="#1B5C52"/>
+        <circle cx="50" cy="96" r="1.5" fill="#1B5C52"/>
+        <circle cx="4"  cy="50" r="1.5" fill="#1B5C52"/>
+        <circle cx="96" cy="50" r="1.5" fill="#1B5C52"/>
+      </pattern>
+    </defs>
+    <rect width="100%" height="100%" fill="url(#anc-pat)"/>
+  </svg>
+
+  <div class="panel-inner">
+    <div class="c2-hero">
+      <div class="anim">
+        <span class="eyebrow eyebrow-teal">Conceito 02 · Ancestralidade Digital</span>
+        <h1 class="c2-title">
+          Raízes<br>que<br>
+          <em>conectam.</em>
+        </h1>
+        <p style="font-size:16px;font-weight:300;line-height:1.8;color:var(--muted);margin-bottom:44px;max-width:480px;">
+          Padrões geométricos afro-brasileiros como linguagem visual. Tecnologia construída sobre a riqueza da história e da identidade do profissional brasileiro.
+        </p>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;">
+          <button class="btn btn-copper btn-lg">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
+            Automatizar
+          </button>
+          <button class="btn btn-outline-copper btn-lg">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+            Explorar Vagas
+          </button>
+        </div>
+      </div>
+
+      <div class="anim d2">
+        <div class="anc-card">
+          <div class="anc-card-top">
+            <span class="anc-card-label">Conciliações do Mês</span>
+            <span class="anc-card-delta">↑ 12%</span>
+          </div>
+          <div class="anc-val">98,7%</div>
+          <div class="anc-progress"><div class="anc-prog-fill prog-copper" style="width:0%" data-w="98.7"></div></div>
+        </div>
+
+        <div class="anc-card">
+          <div class="anc-card-top">
+            <span class="anc-card-label">Vagas com Match &gt; 80%</span>
+            <span class="anc-card-delta" style="color:var(--copper);">14 novas</span>
+          </div>
+          <div class="anc-val" style="color:var(--teal);">23</div>
+          <div class="anc-progress"><div class="anc-prog-fill prog-teal" style="width:0%" data-w="76"></div></div>
+        </div>
+
+        <div class="anc-card">
+          <div class="anc-card-top">
+            <span class="anc-card-label">Horas Economizadas</span>
+            <span class="anc-card-delta">↑ 40%</span>
+          </div>
+          <div class="anc-val">147<span style="font-size:18px;font-weight:300;color:var(--muted);">h</span></div>
+          <div style="font-size:12px;color:var(--muted);margin-top:6px;font-weight:300;">este trimestre</div>
+        </div>
+      </div>
+    </div>
+
+    <hr class="divider">
+
+    <div class="c2-culture">
+      <div class="pt-lg" style="margin-bottom:48px;">
+        <span class="eyebrow eyebrow-muted anim">Pilares da Marca</span>
+      </div>
+
+      <div class="c2-cult-grid anim">
+        <div class="c2-quote-block">
+          <div class="c2-quote-mark">"</div>
+          <p class="c2-quote-text">"Tecnologia sem raiz é ruído.<br>Com raiz, é revolução."</p>
+          <span class="c2-quote-attr">— Manifesto Agile Conecta Brasil</span>
+        </div>
+
+        <div class="c2-pillars">
+          <div class="c2-pillar">
+            <div class="pillar-diamond">
+              <svg class="diamond-bg" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <polygon points="24,2 46,24 24,46 2,24" fill="rgba(242,228,208,0.8)" stroke="var(--copper)" stroke-width="1.2"/>
+              </svg>
+              <div class="pillar-icon-inner">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--copper-deep)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              </div>
+            </div>
+            <div>
+              <div class="pillar-name">Ancestralidade como força</div>
+              <p class="pillar-desc">Padrões geométricos afro-brasileiros traduzidos em design. A história visibilizada na interface.</p>
+            </div>
+          </div>
+
+          <div class="c2-pillar">
+            <div class="pillar-diamond">
+              <svg class="diamond-bg" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <polygon points="24,2 46,24 24,46 2,24" fill="rgba(209,234,230,0.8)" stroke="var(--teal)" stroke-width="1.2"/>
+              </svg>
+              <div class="pillar-icon-inner">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--teal-deep)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+              </div>
+            </div>
+            <div>
+              <div class="pillar-name">Tecnologia com calor humano</div>
+              <p class="pillar-desc">Soft shadows, formas ancestrais e tipografia acolhedora. Plataforma financeira que parece humana.</p>
+            </div>
+          </div>
+
+          <div class="c2-pillar">
+            <div class="pillar-diamond">
+              <svg class="diamond-bg" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <polygon points="24,2 46,24 24,46 2,24" fill="rgba(232,220,203,0.8)" stroke="var(--copper-deep)" stroke-width="1.2"/>
+              </svg>
+              <div class="pillar-icon-inner">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--copper-deep)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+              </div>
+            </div>
+            <div>
+              <div class="pillar-name">Crescimento contínuo</div>
+              <p class="pillar-desc">Automação que libera tempo para aprender, crescer e se recolocar. Menos rotina, mais carreira.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     PANEL 3 · VIBECODING HUB
+══════════════════════════════════════ -->
+<div id="p3" class="panel">
+  <div class="web-canvas-wrap"><canvas id="webCanvas3"></canvas></div>
+
+  <div class="panel-inner">
+    <div class="c3-wrap">
+      <!-- SIDEBAR -->
+      <aside class="c3-aside">
+        <div class="c3-logo-wrap">
+          <div class="c3-logo">AGILE <span>CONECTA</span></div>
+          <div class="c3-logo-sub">Brasil · VibeCoding Platform</div>
+        </div>
+
+        <div class="c3-nav-group">
+          <span class="c3-nav-group-label">Automação</span>
+          <div class="c3-nav-item active">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+            Dashboard
+          </div>
+          <div class="c3-nav-item">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+            Conciliações
+            <span class="c3-badge c3-badge-warn">3</span>
+          </div>
+          <div class="c3-nav-item">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+            ERP · SAP / Totvs
+          </div>
+          <div class="c3-nav-item">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+            FIDC &amp; Fundos
+          </div>
+          <div class="c3-nav-item">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            Reforma Tributária
+          </div>
+        </div>
+
+        <div class="c3-nav-group" style="margin-top:20px;">
+          <span class="c3-nav-group-label">Oportunidades</span>
+          <div class="c3-nav-item">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/></svg>
+            Hub de Vagas
+            <span class="c3-badge c3-badge-teal">14</span>
+          </div>
+          <div class="c3-nav-item">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            Meu Currículo
+          </div>
+          <div class="c3-nav-item">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+            Match Score
+          </div>
+        </div>
+
+        <div class="c3-aside-foot">
+          <div class="c3-avatar">D</div>
+          <div>
+            <div class="c3-user-name">Denis S.</div>
+            <div class="c3-user-role">Controller · CRC/CPA</div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- MAIN -->
+      <main class="c3-main">
+        <div class="c3-topbar">
+          <div>
+            <div class="c3-greeting-pre">Quarta-feira · 15 Abr 2026</div>
+            <div class="c3-greeting">Bom dia, <em>Denis.</em></div>
+          </div>
+          <div class="c3-topbar-right">
+            <div class="c3-search-wrap">
+              <svg class="c3-search-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="rgba(138,114,96,0.5)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+              <input class="c3-search" type="text" placeholder="Buscar automação...">
+            </div>
+            <button class="btn btn-copper btn-md">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              Nova Automação
+            </button>
+          </div>
+        </div>
+
+        <!-- KPIs -->
+        <div class="c3-kpis">
+          <div class="c3-kpi">
+            <div class="c3-kpi-bar"></div>
+            <div class="c3-kpi-label">Conciliações OK</div>
+            <span class="c3-kpi-val">98,7%</span>
+            <div class="c3-kpi-sub">1.204 lançamentos</div>
+            <div class="c3-kpi-delta delta-up">↑ 3% vs mês anterior</div>
+          </div>
+          <div class="c3-kpi">
+            <div class="c3-kpi-bar"></div>
+            <div class="c3-kpi-label">Vagas com Match</div>
+            <span class="c3-kpi-val" style="color:var(--teal-bright);">23</span>
+            <div class="c3-kpi-sub">14 novas esta semana</div>
+            <div class="c3-kpi-delta delta-up">Controller · FP&amp;A</div>
+          </div>
+          <div class="c3-kpi">
+            <div class="c3-kpi-bar"></div>
+            <div class="c3-kpi-label">Horas Economizadas</div>
+            <span class="c3-kpi-val">147h</span>
+            <div class="c3-kpi-sub">este trimestre</div>
+            <div class="c3-kpi-delta delta-up">↑ 40% produtividade</div>
+          </div>
+          <div class="c3-kpi">
+            <div class="c3-kpi-bar"></div>
+            <div class="c3-kpi-label">Divergências Abertas</div>
+            <span class="c3-kpi-val" style="color:var(--copper-glow);">3</span>
+            <div class="c3-kpi-sub">Fitz Roy I · Daycoval</div>
+            <div class="c3-kpi-delta delta-warn">Requer atenção</div>
+          </div>
+        </div>
+
+        <!-- Mid -->
+        <div class="c3-mid">
+          <div class="c3-card">
+            <div class="c3-card-head">
+              <span class="c3-card-title">Automações Ativas</span>
+              <button class="c3-card-action">Ver Todas</button>
+            </div>
+            <div class="auto-row">
+              <div class="auto-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--copper-glow)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+              </div>
+              <div class="auto-info">
+                <div class="auto-name">CNAB 400 · Daycoval</div>
+                <div class="auto-meta">Processando · 847 registros</div>
+              </div>
+              <div class="auto-prog-wrap">
+                <div class="auto-prog-bar"><div class="auto-prog-fill auto-prog-copper" style="width:73%;"></div></div>
+                <span class="auto-prog-pct">73%</span>
+              </div>
+            </div>
+            <div class="auto-row">
+              <div class="auto-icon teal">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--teal-bright)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+              </div>
+              <div class="auto-info">
+                <div class="auto-name">Aging FIDC Fitz Roy II</div>
+                <div class="auto-meta">Concluído · 2h atrás</div>
+              </div>
+              <div class="auto-prog-wrap">
+                <div class="auto-prog-bar"><div class="auto-prog-fill auto-prog-teal" style="width:100%;"></div></div>
+                <span class="auto-prog-pct">100%</span>
+              </div>
+            </div>
+            <div class="auto-row">
+              <div class="auto-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="rgba(184,115,51,0.5)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+              </div>
+              <div class="auto-info">
+                <div class="auto-name">Integração SAP B1</div>
+                <div class="auto-meta">Agendado · Próx. 14h</div>
+              </div>
+              <div class="auto-prog-wrap">
+                <div class="auto-prog-bar"><div class="auto-prog-fill auto-prog-copper" style="width:0%;"></div></div>
+                <span class="auto-prog-pct">—</span>
+              </div>
+            </div>
+            <div class="auto-row">
+              <div class="auto-icon teal">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--teal-bright)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+              </div>
+              <div class="auto-info">
+                <div class="auto-name">CBS / IBS · Reforma Tributária</div>
+                <div class="auto-meta">Calculando impacto</div>
+              </div>
+              <div class="auto-prog-wrap">
+                <div class="auto-prog-bar"><div class="auto-prog-fill auto-prog-teal" style="width:45%;"></div></div>
+                <span class="auto-prog-pct">45%</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="c3-card">
+            <div class="c3-card-head">
+              <span class="c3-card-title">Vagas em Destaque</span>
+              <button class="c3-card-action" style="color:var(--teal-bright);background:rgba(27,92,82,0.15);">Hub Completo</button>
+            </div>
+            <div class="job-row">
+              <div class="job-co" style="background:var(--teal);">IT</div>
+              <div class="job-info">
+                <div class="job-title">Controller Sênior · Fintech</div>
+                <div class="job-meta">São Paulo · Híbrido · R$ 22–28k</div>
+              </div>
+              <span class="job-match match-hi">94%</span>
+            </div>
+            <div class="job-row">
+              <div class="job-co" style="background:var(--copper-deep);">AM</div>
+              <div class="job-info">
+                <div class="job-title">Head FP&amp;A · Asset Management</div>
+                <div class="job-meta">Rio de Janeiro · Remoto · R$ 30k+</div>
+              </div>
+              <span class="job-match match-mid">88%</span>
+            </div>
+            <div class="job-row">
+              <div class="job-co" style="background:linear-gradient(135deg,var(--teal-deep),var(--copper-deep));">FD</div>
+              <div class="job-info">
+                <div class="job-title">Gerente de Fundos · FIDC</div>
+                <div class="job-meta">São Paulo · Presencial · R$ 18–24k</div>
+              </div>
+              <span class="job-match match-hi">85%</span>
+            </div>
+            <div class="job-row">
+              <div class="job-co" style="background:#1E2A4A;">TB</div>
+              <div class="job-info">
+                <div class="job-title">Tax Specialist · Reforma Tributária</div>
+                <div class="job-meta">Remoto · R$ 15–20k · CBS/IBS</div>
+              </div>
+              <span class="job-match match-mid">82%</span>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     SCRIPTS
+══════════════════════════════════════ -->
+<script>
+/* ── Panel switch ── */
+function showPanel(id, btn) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.ntab').forEach(t => t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+
+  if (id === 'p1') { initWebCanvas('webCanvas1', false); initCopperSide(); }
+  if (id === 'p2') { initWebCanvas('webCanvas2', false); animProgress(); }
+  if (id === 'p3') { initWebCanvas('webCanvas3', true); }
+}
+
+/* ── Universe starfield ── */
+(function() {
+  const canvas = document.getElementById('starCanvas');
+  const ctx = canvas.getContext('2d');
+  let stars = [], w, h, raf;
+
+  function resize() {
+    w = canvas.width  = canvas.offsetWidth;
+    h = canvas.height = canvas.offsetHeight;
+    stars = [];
+    for (let i = 0; i < 380; i++) {
+      stars.push({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        r: Math.random() * 1.4 + 0.2,
+        a: Math.random() * 0.85 + 0.15,
+        speed: Math.random() * 0.015 + 0.003,
+        phase: Math.random() * Math.PI * 2
+      });
+    }
+  }
+
+  resize();
+  window.addEventListener('resize', resize);
+
+  let t = 0;
+  function draw() {
+    t += 0.008;
+    ctx.clearRect(0, 0, w, h);
+    ctx.fillStyle = '#07090A';
+    ctx.fillRect(0, 0, w, h);
+
+    stars.forEach(s => {
+      const alpha = s.a * (0.6 + 0.4 * Math.sin(t * s.speed * 60 + s.phase));
+      ctx.beginPath();
+      ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(255,255,255,${alpha})`;
+      ctx.fill();
+    });
+
+    // A few teal-tinted stars
+    stars.slice(0, 30).forEach(s => {
+      const alpha = s.a * 0.6 * (0.5 + 0.5 * Math.sin(t * 0.5 + s.phase));
+      ctx.beginPath();
+      ctx.arc(s.x * 0.6 + w * 0.1, s.y * 0.7 + h * 0.1, s.r * 1.2, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(58,158,140,${alpha})`;
+      ctx.fill();
+    });
+
+    raf = requestAnimationFrame(draw);
+  }
+
+  draw();
+})();
+
+/* ── Copper Web Canvas (background teias) ── */
+const webState = {};
+
+function initWebCanvas(id, dark) {
+  if (webState[id]) return; // already running
+  const canvas = document.getElementById(id);
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  let w, h, nodes = [], raf;
+
+  function resize() {
+    const wrap = canvas.closest('.web-canvas-wrap');
+    const panel = canvas.closest('.panel');
+    w = canvas.width  = panel ? panel.offsetWidth  : window.innerWidth;
+    h = canvas.height = panel ? panel.scrollHeight || panel.offsetHeight : window.innerHeight;
+  }
+
+  function initNodes() {
+    nodes = [];
+    const N = 22;
+    for (let i = 0; i < N; i++) {
+      nodes.push({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        vx: (Math.random() - 0.5) * 0.35,
+        vy: (Math.random() - 0.5) * 0.35,
+        r:  Math.random() * 2.5 + 1.5
+      });
+    }
+  }
+
+  resize();
+  initNodes();
+  webState[id] = true;
+
+  let frame = 0;
+  function draw() {
+    frame++;
+    ctx.clearRect(0, 0, w, h);
+
+    nodes.forEach(n => {
+      n.x += n.vx; n.y += n.vy;
+      if (n.x < 0 || n.x > w) n.vx *= -1;
+      if (n.y < 0 || n.y > h) n.vy *= -1;
+    });
+
+    const MAX_DIST = 260;
+
+    for (let i = 0; i < nodes.length; i++) {
+      for (let j = i + 1; j < nodes.length; j++) {
+        const dx = nodes[i].x - nodes[j].x;
+        const dy = nodes[i].y - nodes[j].y;
+        const dist = Math.sqrt(dx*dx + dy*dy);
+        if (dist > MAX_DIST) continue;
+
+        const alpha = (1 - dist / MAX_DIST) * (dark ? 0.18 : 0.12);
+        const useTeal = (i + j) % 4 === 0;
+        const pulse = (Math.sin(frame * 0.025 + i * 0.7) + 1) / 2;
+
+        const grad = ctx.createLinearGradient(nodes[i].x, nodes[i].y, nodes[j].x, nodes[j].y);
+        if (useTeal) {
+          grad.addColorStop(0, `rgba(27,92,82,${alpha * 1.2})`);
+          grad.addColorStop(1, `rgba(58,158,140,${alpha * 0.5})`);
+        } else {
+          grad.addColorStop(0, `rgba(184,115,51,${alpha * (0.7 + pulse * 0.3)})`);
+          grad.addColorStop(0.5, `rgba(232,160,96,${alpha * (0.4 + pulse * 0.4)})`);
+          grad.addColorStop(1, `rgba(122,74,30,${alpha * 0.5})`);
+        }
+
+        ctx.beginPath();
+        ctx.moveTo(nodes[i].x, nodes[i].y);
+        ctx.lineTo(nodes[j].x, nodes[j].y);
+        ctx.strokeStyle = grad;
+        ctx.lineWidth = useTeal ? 0.7 : (0.6 + pulse * 0.8);
+        ctx.stroke();
+      }
+    }
+
+    nodes.forEach((n, i) => {
+      const pulse = (Math.sin(frame * 0.04 + i * 1.2) + 1) / 2;
+      const isTeal = i % 4 === 0;
+      const alpha = dark ? 0.35 : 0.28;
+
+      const grd = ctx.createRadialGradient(n.x, n.y, 0, n.x, n.y, n.r * 5);
+      grd.addColorStop(0, isTeal
+        ? `rgba(58,158,140,${alpha + pulse * 0.2})`
+        : `rgba(212,137,74,${alpha + pulse * 0.25})`);
+      grd.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.beginPath();
+      ctx.arc(n.x, n.y, n.r * 5, 0, Math.PI * 2);
+      ctx.fillStyle = grd;
+      ctx.fill();
+
+      ctx.beginPath();
+      ctx.arc(n.x, n.y, n.r + pulse * 0.8, 0, Math.PI * 2);
+      ctx.fillStyle = isTeal ? `rgba(58,158,140,0.85)` : `rgba(212,137,74,0.85)`;
+      ctx.fill();
+    });
+
+    requestAnimationFrame(draw);
+  }
+
+  draw();
+}
+
+/* ── Copper side canvas (C1) ── */
+function initCopperSide() {
+  const canvas = document.getElementById('copperCanvas1');
+  if (!canvas || canvas._init) return;
+  canvas._init = true;
+  const ctx = canvas.getContext('2d');
+
+  function resize() {
+    canvas.width  = canvas.offsetWidth;
+    canvas.height = canvas.offsetHeight;
+  }
+  resize();
+
+  const N = 12;
+  const nodes = [];
+  for (let i = 0; i < N; i++) {
+    const angle = (i / N) * Math.PI * 2;
+    const radius = canvas.width * 0.3 + Math.random() * canvas.width * 0.15;
+    nodes.push({
+      x: canvas.width/2  + Math.cos(angle) * radius,
+      y: canvas.height/2 + Math.sin(angle) * radius,
+      vx: (Math.random() - 0.5) * 0.6,
+      vy: (Math.random() - 0.5) * 0.6,
+      r:  Math.random() * 4 + 2
+    });
+  }
+  // Centre node
+  nodes.push({ x: canvas.width/2, y: canvas.height/2, vx: 0, vy: 0, r: 6 });
+
+  let frame = 0;
+  function draw() {
+    frame++;
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    nodes.forEach(n => {
+      if (n.vx === 0 && n.vy === 0) return;
+      n.x += n.vx; n.y += n.vy;
+      const cx = canvas.width/2, cy = canvas.height/2;
+      const dx = cx - n.x, dy = cy - n.y;
+      const dist = Math.sqrt(dx*dx + dy*dy);
+      if (dist > canvas.width * 0.42) { n.vx += dx * 0.0004; n.vy += dy * 0.0004; }
+      if (dist < canvas.width * 0.22) { n.vx -= dx * 0.0004; n.vy -= dy * 0.0004; }
+    });
+
+    // Lines from centre to all nodes
+    const centre = nodes[nodes.length - 1];
+    for (let i = 0; i < nodes.length - 1; i++) {
+      const n = nodes[i];
+      const pulse = (Math.sin(frame * 0.03 + i * 0.8) + 1) / 2;
+      const isTeal = i % 3 === 0;
+
+      const g = ctx.createLinearGradient(centre.x, centre.y, n.x, n.y);
+      if (isTeal) {
+        g.addColorStop(0, `rgba(27,92,82,0.8)`);
+        g.addColorStop(1, `rgba(58,158,140,${0.3 + pulse * 0.3})`);
+      } else {
+        g.addColorStop(0, `rgba(184,115,51,${0.6 + pulse * 0.3})`);
+        g.addColorStop(1, `rgba(232,160,96,${0.2 + pulse * 0.4})`);
+      }
+
+      ctx.beginPath();
+      ctx.moveTo(centre.x, centre.y);
+      ctx.lineTo(n.x, n.y);
+      ctx.strokeStyle = g;
+      ctx.lineWidth = 1 + pulse;
+      ctx.stroke();
+    }
+
+    // Cross-connections between outer nodes
+    for (let i = 0; i < nodes.length - 1; i++) {
+      for (let j = i + 1; j < nodes.length - 1; j++) {
+        const dx = nodes[i].x - nodes[j].x;
+        const dy = nodes[i].y - nodes[j].y;
+        const dist = Math.sqrt(dx*dx + dy*dy);
+        if (dist > canvas.width * 0.35) continue;
+        const alpha = (1 - dist / (canvas.width * 0.35)) * 0.25;
+        ctx.beginPath();
+        ctx.moveTo(nodes[i].x, nodes[i].y);
+        ctx.lineTo(nodes[j].x, nodes[j].y);
+        ctx.strokeStyle = `rgba(184,115,51,${alpha})`;
+        ctx.lineWidth = 0.5;
+        ctx.stroke();
+      }
+    }
+
+    // Draw nodes
+    nodes.forEach((n, i) => {
+      const isCentre = i === nodes.length - 1;
+      const isTeal = i % 3 === 0;
+      const pulse = (Math.sin(frame * 0.04 + i) + 1) / 2;
+
+      const grd = ctx.createRadialGradient(n.x, n.y, 0, n.x, n.y, n.r * 5);
+      if (isCentre) {
+        grd.addColorStop(0, 'rgba(184,115,51,0.4)');
+        grd.addColorStop(1, 'rgba(184,115,51,0)');
+      } else if (isTeal) {
+        grd.addColorStop(0, `rgba(58,158,140,${0.2 + pulse * 0.2})`);
+        grd.addColorStop(1, 'rgba(0,0,0,0)');
+      } else {
+        grd.addColorStop(0, `rgba(232,160,96,${0.25 + pulse * 0.2})`);
+        grd.addColorStop(1, 'rgba(0,0,0,0)');
+      }
+      ctx.beginPath();
+      ctx.arc(n.x, n.y, n.r * 5, 0, Math.PI * 2);
+      ctx.fillStyle = grd;
+      ctx.fill();
+
+      ctx.beginPath();
+      ctx.arc(n.x, n.y, n.r + (isCentre ? 2 : pulse), 0, Math.PI * 2);
+      ctx.fillStyle = isCentre ? '#B87333' : (isTeal ? 'rgba(58,158,140,0.9)' : 'rgba(212,137,74,0.9)');
+      ctx.fill();
+    });
+
+    requestAnimationFrame(draw);
+  }
+  draw();
+}
+
+/* ── Progress bars (C2) ── */
+function animProgress() {
+  setTimeout(() => {
+    document.querySelectorAll('.anc-prog-fill').forEach(el => {
+      el.style.width = el.dataset.w + '%';
+    });
+  }, 300);
+}
+
+/* ── Scroll observer for fade-in ── */
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('vis'); });
+}, { threshold: 0.08 });
+
+document.querySelectorAll('.anim').forEach(el => observer.observe(el));
+
+/* ── Init on load ── */
+window.addEventListener('DOMContentLoaded', () => {
+  initWebCanvas('webCanvas1', false);
+  initCopperSide();
+});
+</script>
+</body>
+</html>
