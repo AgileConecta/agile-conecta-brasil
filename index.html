@@ -819,9 +819,9 @@ body {
 }
 
 /* ══════════════════════════════════════════
-   CONCEPT 3 · VIBECODING HUB
+   CONCEPT 3 · VIBECODING HUB — LIGHT
 ══════════════════════════════════════════ */
-#p3 { background: #08090B; }
+#p3 { background: var(--ivory); }
 
 .c3-wrap {
   display: grid;
@@ -830,28 +830,28 @@ body {
   position: relative;
 }
 
-/* Sidebar */
+/* Sidebar — warm sand */
 .c3-aside {
-  background: #0D0F11;
-  border-right: 1px solid var(--line-dark);
+  background: var(--warm);
+  border-right: 1px solid var(--line-warm);
   padding: 0;
   display: flex;
   flex-direction: column;
   position: relative;
 }
 
-/* Copper thread background on sidebar */
+/* Copper thread bottom glow on sidebar */
 .c3-aside::after {
   content: '';
   position: absolute;
   inset: 0;
-  background: radial-gradient(ellipse 80% 40% at 50% 90%, rgba(184,115,51,0.06) 0%, transparent 70%);
+  background: radial-gradient(ellipse 80% 30% at 50% 100%, rgba(184,115,51,0.08) 0%, transparent 70%);
   pointer-events: none;
 }
 
 .c3-logo-wrap {
   padding: 28px 24px 24px;
-  border-bottom: 1px solid var(--line-dark);
+  border-bottom: 1px solid var(--line-warm);
   margin-bottom: 16px;
 }
 
@@ -860,7 +860,7 @@ body {
   font-weight: 800;
   font-size: 16px;
   letter-spacing: -0.01em;
-  color: var(--ivory);
+  color: var(--copper-deep);
   line-height: 1.1;
 }
 
@@ -872,7 +872,8 @@ body {
   font-weight: 500;
   letter-spacing: 0.28em;
   text-transform: uppercase;
-  color: rgba(138,114,96,0.5);
+  color: var(--muted);
+  opacity: 0.6;
   margin-top: 5px;
 }
 
@@ -884,7 +885,8 @@ body {
   font-weight: 600;
   letter-spacing: 0.3em;
   text-transform: uppercase;
-  color: rgba(138,114,96,0.4);
+  color: var(--muted);
+  opacity: 0.55;
   padding: 0 12px;
   margin-bottom: 4px;
   display: block;
@@ -898,21 +900,22 @@ body {
   border-radius: var(--r-sm);
   cursor: pointer;
   transition: all 0.2s;
-  color: rgba(240,220,200,0.42);
+  color: var(--muted);
   font-family: 'Jost', sans-serif;
   font-size: 13px;
   font-weight: 400;
   margin-bottom: 2px;
 }
 
-.c3-nav-item:hover { background: rgba(184,115,51,0.07); color: rgba(240,220,200,0.7); }
+.c3-nav-item:hover { background: rgba(184,115,51,0.08); color: var(--copper-deep); }
 
 .c3-nav-item.active {
   background: rgba(184,115,51,0.12);
-  color: var(--copper-glow);
+  color: var(--copper-deep);
+  font-weight: 600;
 }
 
-.c3-nav-item.active svg { stroke: var(--copper-glow); }
+.c3-nav-item.active svg { stroke: var(--copper); }
 
 .c3-badge {
   margin-left: auto;
@@ -923,14 +926,14 @@ body {
   font-weight: 700;
 }
 
-.c3-badge-copper { background: rgba(184,115,51,0.2); color: var(--copper-glow); }
-.c3-badge-teal   { background: rgba(27,92,82,0.3);   color: var(--teal-bright); }
-.c3-badge-warn   { background: rgba(212,137,74,0.15); color: var(--copper-hi); }
+.c3-badge-copper { background: var(--copper-pale); color: var(--copper-deep); }
+.c3-badge-teal   { background: var(--teal-pale);   color: var(--teal); }
+.c3-badge-warn   { background: #FDE8DC; color: var(--copper-deep); }
 
 .c3-aside-foot {
   margin-top: auto;
   padding: 16px 12px;
-  border-top: 1px solid var(--line-dark);
+  border-top: 1px solid var(--line-warm);
   display: flex;
   align-items: center;
   gap: 12px;
@@ -940,7 +943,7 @@ body {
   width: 34px;
   height: 34px;
   border-radius: 50%;
-  background: linear-gradient(135deg, var(--copper-deep), var(--teal-deep));
+  background: linear-gradient(135deg, var(--copper), var(--teal-mid));
   flex-shrink: 0;
   display: flex;
   align-items: center;
@@ -948,14 +951,14 @@ body {
   font-family: 'Jost', sans-serif;
   font-size: 12px;
   font-weight: 700;
-  color: var(--copper-pale);
+  color: white;
 }
 
 .c3-user-name {
   font-family: 'Jost', sans-serif;
   font-size: 12px;
-  font-weight: 500;
-  color: var(--copper-pale);
+  font-weight: 600;
+  color: var(--copper-deep);
 }
 
 .c3-user-role {
@@ -963,11 +966,12 @@ body {
   color: var(--muted);
 }
 
-/* Main area */
+/* Main area — ivory */
 .c3-main {
   padding: 36px 44px;
   overflow-y: auto;
   position: relative;
+  background: var(--ivory);
 }
 
 /* Copper web faint bg on main */
@@ -976,7 +980,7 @@ body {
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(ellipse 60% 40% at 20% 10%, rgba(27,92,82,0.04) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 40% at 20% 10%, rgba(27,92,82,0.03) 0%, transparent 60%),
     radial-gradient(ellipse 40% 30% at 80% 90%, rgba(184,115,51,0.04) 0%, transparent 60%);
   pointer-events: none;
 }
@@ -995,7 +999,7 @@ body {
   font-weight: 500;
   letter-spacing: 0.24em;
   text-transform: uppercase;
-  color: rgba(138,114,96,0.6);
+  color: var(--muted);
   margin-bottom: 6px;
 }
 
@@ -1004,14 +1008,14 @@ body {
   font-weight: 700;
   font-size: 28px;
   letter-spacing: -0.02em;
-  color: var(--ivory);
+  color: var(--ink);
 }
 
 .c3-greeting em {
   font-family: 'Cormorant', serif;
   font-style: italic;
   font-weight: 400;
-  color: var(--copper-glow);
+  color: var(--copper);
 }
 
 .c3-topbar-right { display: flex; gap: 12px; align-items: center; }
@@ -1021,18 +1025,18 @@ body {
 .c3-search {
   width: 220px;
   padding: 10px 14px 10px 38px;
-  background: rgba(255,255,255,0.04);
-  border: 1px solid var(--line-dark);
+  background: white;
+  border: 1px solid var(--line-warm);
   border-radius: var(--r-sm);
-  color: var(--ivory);
+  color: var(--ink);
   font-family: 'Jost', sans-serif;
   font-size: 13px;
   outline: none;
   transition: border-color 0.2s;
 }
 
-.c3-search::placeholder { color: rgba(138,114,96,0.4); }
-.c3-search:focus { border-color: rgba(184,115,51,0.5); }
+.c3-search::placeholder { color: var(--muted); opacity: 0.5; }
+.c3-search:focus { border-color: var(--copper); }
 
 .c3-search-icon {
   position: absolute;
@@ -1051,17 +1055,17 @@ body {
 }
 
 .c3-kpi {
-  background: rgba(255,255,255,0.03);
-  border: 1px solid var(--line-dark);
+  background: white;
+  border: 1px solid var(--line-warm);
   border-radius: var(--r-md);
   padding: 22px 20px;
   position: relative;
   overflow: hidden;
   cursor: pointer;
-  transition: border-color 0.25s, background 0.25s;
+  transition: border-color 0.25s, box-shadow 0.25s;
 }
 
-.c3-kpi:hover { border-color: rgba(184,115,51,0.35); background: rgba(184,115,51,0.03); }
+.c3-kpi:hover { border-color: var(--copper); box-shadow: 0 4px 20px rgba(184,115,51,0.08); }
 
 .c3-kpi-bar {
   position: absolute;
@@ -1089,7 +1093,7 @@ body {
   font-weight: 700;
   font-size: 32px;
   letter-spacing: -0.03em;
-  color: var(--ivory);
+  color: var(--ink);
   display: block;
   margin-bottom: 4px;
 }
@@ -1103,7 +1107,7 @@ body {
   margin-top: 6px;
 }
 
-.delta-up { color: var(--teal-bright); }
+.delta-up { color: var(--teal); }
 .delta-warn { color: var(--copper-hi); }
 
 /* Mid grid */
@@ -1114,8 +1118,9 @@ body {
 }
 
 .c3-card {
-  background: rgba(255,255,255,0.03);
-  border: 1px solid var(--line-dark);
+  background: white;
+  border: 1px solid var(--line-warm);
+  box-shadow: 0 2px 12px rgba(184,115,51,0.05);
   border-radius: var(--r-md);
   padding: 24px 22px;
 }
@@ -1159,7 +1164,7 @@ body {
   align-items: center;
   gap: 14px;
   padding: 12px 0;
-  border-bottom: 1px solid var(--line-dark);
+  border-bottom: 1px solid var(--line-warm);
 }
 
 .auto-row:last-child { border-bottom: none; padding-bottom: 0; }
@@ -1182,7 +1187,7 @@ body {
   font-family: 'Jost', sans-serif;
   font-size: 13px;
   font-weight: 400;
-  color: var(--ivory);
+  color: var(--ink);
   margin-bottom: 2px;
 }
 
@@ -1190,7 +1195,7 @@ body {
 
 .auto-prog-wrap { width: 72px; }
 
-.auto-prog-bar { height: 3px; background: rgba(255,255,255,0.06); border-radius: 100px; overflow: hidden; margin-bottom: 3px; }
+.auto-prog-bar { height: 3px; background: var(--sand); border-radius: 100px; overflow: hidden; margin-bottom: 3px; }
 .auto-prog-fill { height: 100%; border-radius: 100px; }
 .auto-prog-copper { background: linear-gradient(90deg, var(--copper), var(--copper-glow)); }
 .auto-prog-teal   { background: linear-gradient(90deg, var(--teal), var(--teal-bright)); }
@@ -1213,7 +1218,7 @@ body {
   cursor: pointer;
   transition: background 0.2s;
   margin: 0 -8px;
-  border-bottom: 1px solid var(--line-dark);
+  border-bottom: 1px solid var(--line-warm);
 }
 
 .job-row:last-child { border-bottom: none; }
@@ -1238,7 +1243,7 @@ body {
   font-family: 'Jost', sans-serif;
   font-size: 13px;
   font-weight: 400;
-  color: var(--ivory);
+  color: var(--ink);
   margin-bottom: 2px;
 }
 
